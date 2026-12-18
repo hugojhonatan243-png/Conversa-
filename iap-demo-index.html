@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Star Jumper — AppMint purchase demo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(160deg, #0b1020 0%, #131a2e 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #e6ecff; min-height: 100vh; padding: 1.2rem;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  h1 { font-size: 1.5rem; letter-spacing: -0.3px; }
+  .sub { color: #8ea0c9; font-size: 0.8rem; margin-top: 0.2rem; }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 18px; padding: 1.1rem 1.2rem; margin-top: 1rem;
+  }
+  .card h2 { font-size: 1rem; margin-bottom: 0.15rem; }
+  .card p  { font-size: 0.82rem; color: #8ea0c9; }
+
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 0.9rem; }
+  .lvl {
+    aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center;
+    font-weight: 700; font-size: 0.95rem;
+    background: rgba(99,102,241,0.18); border: 1px solid rgba(129,140,248,0.5); color: #c7d2fe;
+  }
+  .lvl.locked { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); color: #55617f; }
+  .lvl.free   { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.45); color: #86efac; }
+
+  .note { font-size: 0.8rem; border-radius: 12px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; }
+  .note.locked { background: rgba(148,163,184,0.10); color: #94a3b8; }
+  .note.unlocked { background: rgba(34,197,94,0.10); color: #86efac; }
+  .note.ads { background: rgba(249,115,22,0.12); color: #fdba74; }
+
+  .shop { margin-top: 1.4rem; }
+  .buy {
+    width: 100%; text-align: left; cursor: pointer; font: inherit;
+    background: linear-gradient(135deg, rgba(99,102,241,0.30), rgba(168,85,247,0.20));
+    border: 1px solid rgba(129,140,248,0.65); color: #e6ecff;
+    border-radius: 14px; padding: 0.85rem 1rem; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px; min-height: 58px;
+  }
+  .buy:hover { filter: brightness(1.12); }
+  .buy .ico { font-size: 1.3rem; }
+  .buy .txt { flex: 1; font-weight: 600; font-size: 0.92rem; }
+  .buy .tag { font-size: 0.68rem; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.4px; }
+
+  /* appmint-iap.js adds this class to a button once it has been bought */
+  .buy.iap-unlocked {
+    background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.6);
+    color: #86efac; cursor: default; pointer-events: none;
+  }
+
+  footer { margin-top: 1.6rem; text-align: center; font-size: 0.72rem; color: #55617f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>⭐ Star Jumper</h1>
+  <div class="sub">AppMint in-app purchase demo — three kinds of purchase in one app</div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       BLOCK 1 — ADS NOTICE
+       Disappears the moment the lifetime ad-free purchase is owned.
+       Naming a product in data-iap-hide hides that element once it is bought;
+       naming one in data-iap-show reveals it instead.
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="note ads" data-iap-hide="remove_ads_lifetime">
+    📢 Ads are showing in this app. Buy “Remove ads forever” below to switch them off.
+  </div>
+  <div class="note unlocked" data-iap-show="remove_ads_lifetime" hidden>
+    ✅ Ads removed — forever. Thank you!
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       BLOCK 2 — FREE LEVELS (no purchase involved, always visible)
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="card">
+    <h2>Levels 1–10</h2>
+    <p>Free for everyone.</p>
+    <div class="levels">
+      <div class="lvl free">1</div><div class="lvl free">2</div><div class="lvl free">3</div>
+      <div class="lvl free">4</div><div class="lvl free">5</div><div class="lvl free">6</div>
+      <div class="lvl free">7</div><div class="lvl free">8</div><div class="lvl free">9</div>
+      <div class="lvl free">10</div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       BLOCK 3 — ONE-TIME LEVEL UNLOCK  (product: level_pack_2)
+       Two versions of the same card: the locked one hides and the
+       unlocked one appears, both keyed to the SAME product id.
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="card" data-iap-hide="level_pack_2">
+    <h2>Levels 11–20 🔒</h2>
+    <p>Locked. Unlock once, keep them forever.</p>
+    <div class="levels">
+      <div class="lvl locked">11</div><div class="lvl locked">12</div><div class="lvl locked">13</div>
+      <div class="lvl locked">14</div><div class="lvl locked">15</div><div class="lvl locked">16</div>
+      <div class="lvl locked">17</div><div class="lvl locked">18</div><div class="lvl locked">19</div>
+      <div class="lvl locked">20</div>
+    </div>
+  </div>
+
+  <div class="card" data-iap-show="level_pack_2" hidden>
+    <h2>Levels 11–20 ✅</h2>
+    <p>Unlocked — yours forever, on any phone you sign into.</p>
+    <div class="levels">
+      <div class="lvl">11</div><div class="lvl">12</div><div class="lvl">13</div>
+      <div class="lvl">14</div><div class="lvl">15</div><div class="lvl">16</div>
+      <div class="lvl">17</div><div class="lvl">18</div><div class="lvl">19</div>
+      <div class="lvl">20</div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       BLOCK 4 — SUBSCRIPTION LEVEL UNLOCK  (product: all_levels_monthly)
+       Identical pattern. The only difference lives in Play Console,
+       where this id is created as a subscription instead.
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="card" data-iap-hide="all_levels_monthly">
+    <h2>Levels 21–30 🔒</h2>
+    <p>Season levels. Included while your monthly pass is active.</p>
+    <div class="levels">
+      <div class="lvl locked">21</div><div class="lvl locked">22</div><div class="lvl locked">23</div>
+      <div class="lvl locked">24</div><div class="lvl locked">25</div><div class="lvl locked">26</div>
+      <div class="lvl locked">27</div><div class="lvl locked">28</div><div class="lvl locked">29</div>
+      <div class="lvl locked">30</div>
+    </div>
+  </div>
+
+  <div class="card" data-iap-show="all_levels_monthly" hidden>
+    <h2>Levels 21–30 ✅</h2>
+    <p>Season pass active. These lock again by themselves if the pass ends.</p>
+    <div class="levels">
+      <div class="lvl">21</div><div class="lvl">22</div><div class="lvl">23</div>
+      <div class="lvl">24</div><div class="lvl">25</div><div class="lvl">26</div>
+      <div class="lvl">27</div><div class="lvl">28</div><div class="lvl">29</div>
+      <div class="lvl">30</div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       BLOCK 5 — THE SHOP.  This is the only block that sells anything.
+
+       data-iap-container  this whole block appears only inside the app
+       data-iap-buy        the Play Console product id this button buys
+       data-iap-label      button text; {price} becomes Google's real price
+       data-iap-owned      button text after it has been bought
+       data-iap-text       the element to rewrite (so the icon survives)
+
+       There is NO group here: all three sell different things, so buying
+       one never touches the other two.
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="shop" data-iap-container style="display:none;">
+
+    <!-- 1. remove ads — one-time, lifetime -->
+    <button class="buy"
+            data-iap-buy="remove_ads_lifetime"
+            data-iap-label="Remove ads forever — {price}"
+            data-iap-owned="✅ Ads removed forever">
+      <span class="ico">🚫</span>
+      <span class="txt" data-iap-text>Remove ads forever</span>
+      <span class="tag">one-time</span>
+    </button>
+
+    <!-- 2. levels 11–20 — one-time -->
+    <button class="buy"
+            data-iap-buy="level_pack_2"
+            data-iap-label="Unlock levels 11–20 — {price}"
+            data-iap-owned="✅ Levels 11–20 unlocked">
+      <span class="ico">🎯</span>
+      <span class="txt" data-iap-text>Unlock levels 11–20</span>
+      <span class="tag">one-time</span>
+    </button>
+
+    <!-- 3. levels 21–30 — monthly subscription -->
+    <button class="buy"
+            data-iap-buy="all_levels_monthly"
+            data-iap-label="Season pass — {price}/month"
+            data-iap-owned="✅ Season pass active">
+      <span class="ico">🗓️</span>
+      <span class="txt" data-iap-text>Season pass — levels 21–30</span>
+      <span class="tag">monthly</span>
+    </button>
+
+  </div>
+
+  <footer>
+    Prices come from Google Play in the buyer's own currency.<br />
+    This page contains no purchase code — only the data-iap-* labels above.
+  </footer>
+
+</div>
+</body>
+</html>
